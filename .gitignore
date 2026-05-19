@@ -42,3 +42,9 @@ next-env.d.ts
 
 # database
 /data/*.db
+
+/.remember
+/.playwright-mcp
+/.superpowers
+/scripts
+/docs/superpowers
