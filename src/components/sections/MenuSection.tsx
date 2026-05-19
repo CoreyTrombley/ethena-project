@@ -8,21 +8,20 @@ export function MenuSection({ content, theme }: Props) {
   return (
     <section id="menu" className="py-20 px-6 bg-gray-50">
       <div className="max-w-5xl mx-auto">
-        <h2
-          className="text-3xl sm:text-4xl font-bold text-center mb-12"
-          style={{ color: theme.primaryColor }}
-        >
-          Our Menu
-        </h2>
+        <div className="text-center mb-12">
+          <div className="w-10 h-1 rounded-full mx-auto mb-5" style={{ backgroundColor: theme.primaryColor }} />
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">Our Menu</h2>
+        </div>
 
         {content.categories.map(cat => (
           <div key={cat.id} className="mb-12">
-            <h3 className="text-xl font-semibold text-gray-800 mb-6 pb-2 border-b-2" style={{ borderColor: theme.primaryColor }}>
-              {cat.name}
-            </h3>
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-1 h-6 rounded-full shrink-0" style={{ backgroundColor: theme.primaryColor }} />
+              <h3 className="text-xl font-semibold text-gray-800">{cat.name}</h3>
+            </div>
             <div className="grid sm:grid-cols-2 gap-4">
               {cat.items.map(item => (
-                <div key={item.id} className="flex justify-between gap-4 bg-white rounded-xl p-4 shadow-sm">
+                <div key={item.id} className="flex justify-between gap-4 bg-white rounded-xl p-4 shadow-sm border border-gray-100">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-semibold text-gray-900">{item.name}</span>
@@ -37,7 +36,7 @@ export function MenuSection({ content, theme }: Props) {
                       ))}
                     </div>
                     {item.description && (
-                      <p className="text-gray-500 text-sm mt-1">{item.description}</p>
+                      <p className="text-gray-500 text-sm mt-1 leading-snug">{item.description}</p>
                     )}
                   </div>
                   {item.price && (

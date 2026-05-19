@@ -8,9 +8,11 @@ export function AboutSection({ content, theme }: Props) {
       <div className="max-w-5xl mx-auto">
         <div className={`grid gap-12 items-center ${content.imageUrl ? 'md:grid-cols-2' : ''}`}>
           <div>
+            <div className="w-10 h-1 rounded-full mb-5" style={{ backgroundColor: theme.primaryColor }} />
             <h2
-              className={`text-3xl sm:text-4xl font-bold mb-6 ${theme.font === 'serif' ? 'font-serif' : ''}`}
-              style={{ color: theme.primaryColor }}
+              className={`text-3xl sm:text-4xl font-bold text-gray-900 mb-6 ${
+                theme.font === 'serif' ? 'font-serif' : ''
+              }`}
             >
               {content.heading}
             </h2>

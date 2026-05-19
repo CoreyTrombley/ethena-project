@@ -7,9 +7,10 @@ export function ContactSection({ content, theme }: Props) {
   return (
     <section id="contact" className="py-20 px-6 bg-gray-900 text-white">
       <div className="max-w-5xl mx-auto">
-        <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12" style={{ color: theme.primaryColor }}>
-          Find Us
-        </h2>
+        <div className="text-center mb-12">
+          <div className="w-10 h-1 rounded-full mx-auto mb-5" style={{ backgroundColor: theme.primaryColor }} />
+          <h2 className="text-3xl sm:text-4xl font-bold text-white">Find Us</h2>
+        </div>
         <div className={`grid gap-8 ${content.mapEmbedUrl ? 'md:grid-cols-2' : 'place-items-center'}`}>
           <div className="flex flex-col gap-6">
             {content.address && (
