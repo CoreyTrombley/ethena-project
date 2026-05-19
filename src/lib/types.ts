@@ -105,8 +105,12 @@ export interface Section {
 }
 
 export interface SiteTheme {
-  primaryColor: string
-  font: 'serif' | 'sans'
+  primaryColor: string    // hex — CTA buttons
+  secondaryColor: string  // hex — section backgrounds (gray variants)
+  accentColor: string     // hex — decorative bars, icons, markers
+  font: string            // Google Font name e.g. "Inter", "Playfair Display"
+  buttonShape: 'sharp' | 'rounded'
+  mood: 'light' | 'dark'
 }
 
 export interface SiteData {

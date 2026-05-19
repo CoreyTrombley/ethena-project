@@ -1,6 +1,7 @@
 import type {
   SectionType, SectionContent, Section, HoursContent, MenuContent, HeroContent,
-  AboutContent, ReservationsContent, OrderingContent, ContactContent, GalleryContent
+  AboutContent, ReservationsContent, OrderingContent, ContactContent, GalleryContent,
+  SiteTheme,
 } from './types'
 import { generateId } from './utils'
 
@@ -84,4 +85,19 @@ export function defaultSections(restaurantName: string): Section[] {
   return (
     ['hero', 'menu', 'hours', 'contact'] as SectionType[]
   ).map(type => defaultSection(type, restaurantName))
+}
+
+export function migrateTheme(raw: Record<string, unknown>): SiteTheme {
+  const primaryColor = (raw.primaryColor as string) || '#D97706'
+  let font = (raw.font as string) || 'Inter'
+  if (font === 'sans') font = 'Inter'
+  if (font === 'serif') font = 'Playfair Display'
+  return {
+    primaryColor,
+    secondaryColor: (raw.secondaryColor as string) || '#F1F5F9',
+    accentColor: (raw.accentColor as string) || primaryColor,
+    font,
+    buttonShape: (raw.buttonShape as 'sharp' | 'rounded') || 'rounded',
+    mood: (raw.mood as 'light' | 'dark') || 'light',
+  }
 }

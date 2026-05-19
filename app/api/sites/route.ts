@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     editKey,
     name: name.trim(),
     data: {
-      theme: { primaryColor: '#D97706', font: 'sans' },
+      theme: { primaryColor: '#D97706', secondaryColor: '#F1F5F9', accentColor: '#D97706', font: 'Inter', buttonShape: 'rounded', mood: 'light' },
       sections: defaultSections(name.trim()),
     },
   })
