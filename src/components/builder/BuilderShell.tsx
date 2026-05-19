@@ -8,7 +8,7 @@ import { arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { Canvas } from './Canvas'
 import { SectionPalette } from './SectionPalette'
 import { EditPanel } from './EditPanel'
-import { ThemeEditor } from './ThemeEditor'
+import { ThemeButton } from './ThemeButton'
 import { Button } from '@/components/ui/button'
 import { Toaster } from '@/components/ui/sonner'
 import { toast } from 'sonner'
@@ -122,7 +122,7 @@ export function BuilderShell({ site, editKey }: Props) {
           <div className="flex-1 overflow-y-auto p-4">
             <SectionPalette onAdd={addSection} />
           </div>
-          <ThemeEditor theme={theme} onChange={setTheme} />
+          <ThemeButton theme={theme} onChange={setTheme} />
         </aside>
 
         {/* Center: live preview canvas */}
