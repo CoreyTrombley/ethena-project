@@ -49,7 +49,7 @@ export function BuilderShell({ site, editKey }: Props) {
   }, [sections, theme, save])
 
   const sensors = useSensors(
-    useSensor(PointerSensor),
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
   )
 
@@ -125,22 +125,17 @@ export function BuilderShell({ site, editKey }: Props) {
           <ThemeEditor theme={theme} onChange={setTheme} />
         </aside>
 
-        {/* Center: canvas */}
-        <main className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-lg mx-auto">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-sm font-medium text-gray-700">Your Sections</h2>
-              <span className="text-xs text-gray-400">Drag to reorder</span>
-            </div>
-            <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-              <Canvas
-                sections={sections}
-                selectedId={selectedId}
-                onSelect={setSelectedId}
-                onDelete={deleteSection}
-              />
-            </DndContext>
-          </div>
+        {/* Center: live preview canvas */}
+        <main className="flex-1 overflow-y-auto bg-gray-100">
+          <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+            <Canvas
+              sections={sections}
+              theme={theme}
+              selectedId={selectedId}
+              onSelect={setSelectedId}
+              onDelete={deleteSection}
+            />
+          </DndContext>
         </main>
 
         {/* Right: edit panel */}

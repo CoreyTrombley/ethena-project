@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getSiteById } from '@/lib/db'
-import { BuilderShell } from '@/components/builder/BuilderShell'
+import { BuilderClientWrapper } from '@/components/builder/BuilderClientWrapper'
 
 interface Props {
   params: Promise<{ id: string }>
@@ -31,5 +31,5 @@ export default async function BuilderPage({ params, searchParams }: Props) {
     )
   }
 
-  return <BuilderShell site={site} editKey={key} />
+  return <BuilderClientWrapper site={site} editKey={key} />
 }
