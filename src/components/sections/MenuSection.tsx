@@ -1,0 +1,54 @@
+import type { MenuContent, SiteTheme } from '@/lib/types'
+
+interface Props { content: MenuContent; theme: SiteTheme }
+
+const DIETARY_LABELS: Record<string, string> = { V: 'Vegetarian', Ve: 'Vegan', GF: 'Gluten-Free' }
+
+export function MenuSection({ content, theme }: Props) {
+  return (
+    <section id="menu" className="py-20 px-6 bg-gray-50">
+      <div className="max-w-5xl mx-auto">
+        <h2
+          className="text-3xl sm:text-4xl font-bold text-center mb-12"
+          style={{ color: theme.primaryColor }}
+        >
+          Our Menu
+        </h2>
+
+        {content.categories.map(cat => (
+          <div key={cat.id} className="mb-12">
+            <h3 className="text-xl font-semibold text-gray-800 mb-6 pb-2 border-b-2" style={{ borderColor: theme.primaryColor }}>
+              {cat.name}
+            </h3>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {cat.items.map(item => (
+                <div key={item.id} className="flex justify-between gap-4 bg-white rounded-xl p-4 shadow-sm">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-semibold text-gray-900">{item.name}</span>
+                      {item.dietary.map(tag => (
+                        <span
+                          key={tag}
+                          title={DIETARY_LABELS[tag]}
+                          className="text-xs px-1.5 py-0.5 rounded-full font-medium bg-green-50 text-green-700 border border-green-200"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    {item.description && (
+                      <p className="text-gray-500 text-sm mt-1">{item.description}</p>
+                    )}
+                  </div>
+                  {item.price && (
+                    <span className="font-bold text-gray-900 shrink-0">${item.price}</span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
