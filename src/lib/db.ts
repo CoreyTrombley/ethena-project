@@ -2,6 +2,7 @@ import Database from 'better-sqlite3'
 import fs from 'fs'
 import path from 'path'
 import type { Site, SiteData } from './types'
+import { migrateTheme } from './defaults'
 
 const dbPath = process.env.DATABASE_PATH || path.join(process.cwd(), 'data', 'restaurants.db')
 
@@ -32,12 +33,14 @@ interface SiteRow {
 }
 
 function rowToSite(row: SiteRow): Site {
+  const data = JSON.parse(row.data) as SiteData
+  data.theme = migrateTheme(data.theme as Record<string, unknown>)
   return {
     id: row.id,
     slug: row.slug,
     editKey: row.edit_key,
     name: row.name,
-    data: JSON.parse(row.data) as SiteData,
+    data,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }
