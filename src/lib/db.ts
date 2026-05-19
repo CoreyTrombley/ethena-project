@@ -34,7 +34,7 @@ interface SiteRow {
 
 function rowToSite(row: SiteRow): Site {
   const data = JSON.parse(row.data) as SiteData
-  data.theme = migrateTheme(data.theme as Record<string, unknown>)
+  data.theme = migrateTheme(data.theme as unknown as Record<string, unknown>)
   return {
     id: row.id,
     slug: row.slug,
